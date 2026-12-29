@@ -1,0 +1,25 @@
+ЛАБОРАТОРНАЯ РАБОТА: 4 (CUDA)
+
+ВХОДНЫЕ ДАННЫЕ:
+Размер матрицы: 4x4
+Матрица A: input/Matrix(A).txt
+Матрица B: input/Matrix(B).txt
+
+ВЫЧИСЛИТЕЛЬНОЕ УСТРОЙСТВО:
+GPU: NVIDIA GeForce GTX 1650
+Compute capability: 7.5
+
+КОНФИГУРАЦИЯ CUDA:
+Block: 16x16
+Grid: 1x1
+Потоков в блоке: 256
+
+РЕЗУЛЬТАТЫ:
+Результат в: output/RESULT.txt
+Время CUDA kernel: 0.013024 ms
+Полное время (копирование + kernel): 0.604400 ms
+Объем задачи (2*N^3 операций): 128
+Производительность kernel: 0.010 GFLOPS
+
+ВЕРИФИКАЦИЯ:
+Выполняется отдельно командой: python verify.py input/Matrix(A).txt input/Matrix(B).txt output/RESULT.txt
