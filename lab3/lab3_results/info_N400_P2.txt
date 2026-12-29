@@ -1,0 +1,10 @@
+LABORATORY WORK: 3 (MPI)
+
+Matrix size: 400x400
+Matrix A: A400.txt
+Matrix B: B400.txt
+Result: C400_p2.txt
+
+Processes: 2
+Execution time: 34.445047 ms
+Operations: 128000000

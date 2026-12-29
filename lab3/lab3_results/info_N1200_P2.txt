@@ -1,0 +1,10 @@
+LABORATORY WORK: 3 (MPI)
+
+Matrix size: 1200x1200
+Matrix A: A1200.txt
+Matrix B: B1200.txt
+Result: C1200_p2.txt
+
+Processes: 2
+Execution time: 956.814051 ms
+Operations: 3456000000

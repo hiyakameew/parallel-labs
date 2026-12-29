@@ -1,0 +1,10 @@
+LABORATORY WORK: 3 (MPI)
+
+Matrix size: 800x800
+Matrix A: A800.txt
+Matrix B: B800.txt
+Result: C800_p2.txt
+
+Processes: 2
+Execution time: 273.830891 ms
+Operations: 1024000000

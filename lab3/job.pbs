@@ -1,0 +1,60 @@
+```bash
+#!/bin/bash
+#PBS -N lab3_mpi
+#PBS -A КОД_ПРОЕКТА
+#PBS -l nodes=2:ppn=8
+#PBS -l walltime=00:30:00
+#PBS -j oe
+
+
+cd "$PBS_O_WORKDIR" || exit 1
+
+
+module load impi/4
+
+
+mpicxx -O2 -std=c++11 main.cpp -o matrix_mpi
+
+if [ $? -ne 0 ]; then
+    echo "Ошибка компиляции MPI-программы"
+    exit 1
+fi
+
+export I_MPI_DEVICE=rdma
+
+mkdir -p scripts
+
+RESULTS="scripts/results.csv"
+
+
+echo "N,Processes,Time" > "$RESULTS"
+
+SIZES=(200 400 800 1200 1600 2000)
+
+
+PROCESSES=(1 2 4 8 16)
+
+
+for N in "${SIZES[@]}"; do
+    echo "======================================"
+    echo "Размер матрицы: ${N}x${N}"
+    echo "======================================"
+
+    for P in "${PROCESSES[@]}"; do
+        echo "Запуск с ${P} процессами"
+
+        mpirun -np "$P" ./matrix_mpi "$N" "$P"
+
+        if [ $? -ne 0 ]; then
+            echo "Ошибка запуска: N=$N, P=$P"
+            exit 1
+        fi
+
+    done
+done
+
+echo "======================================"
+echo "Все эксперименты завершены"
+echo "Результаты сохранены в $RESULTS"
+echo "======================================"
+```

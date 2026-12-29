@@ -1,0 +1,5 @@
+matrix_mpi
+RESULT_*.txt
+Matrix(A)_*.txt
+Matrix(B)_*.txt
+*.o[0-9]*
